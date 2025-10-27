@@ -361,50 +361,8 @@ const DashboardPage = () => {
                 {t.yearlyTrend}
               </CardTitle>
             </CardHeader>
-            <CardContent className="h-80">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart 
-                  data={chartData}
-                  margin={{ top: 10, right: 10, left: 0, bottom: 5 }}
-                >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#d1d5db" />
-                  <XAxis 
-                    dataKey="year" 
-                    tick={{ fill: '#6b7280', fontSize: 12 }}
-                    axisLine={{ stroke: '#9ca3af' }}
-                  />
-                  <YAxis 
-                    tick={{ fill: '#6b7280', fontSize: 12 }}
-                    axisLine={{ stroke: '#9ca3af' }}
-                  />
-                  <Tooltip 
-                    contentStyle={{ 
-                      backgroundColor: '#ffffff', 
-                      border: '1px solid #e5e7eb',
-                      borderRadius: '6px',
-                      boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
-                    }}
-                  />
-                  <Legend 
-                    wrapperStyle={{ paddingTop: '10px' }}
-                    iconType="square"
-                  />
-                  <Bar 
-                    dataKey="personDays" 
-                    fill="#10b981" 
-                    name={language === 'hi' ? 'व्यक्ति-दिवस (L)' : 'Person-Days (L)'} 
-                    radius={[6, 6, 0, 0]}
-                    maxBarSize={60}
-                  />
-                  <Bar 
-                    dataKey="expenditure" 
-                    fill="#14b8a6" 
-                    name={language === 'hi' ? 'व्यय (करोड़)' : 'Expenditure (Cr)'} 
-                    radius={[6, 6, 0, 0]}
-                    maxBarSize={60}
-                  />
-                </BarChart>
-              </ResponsiveContainer>
+            <CardContent>
+              <SimpleBarChart data={chartData} language={language} />
             </CardContent>
           </Card>
 
@@ -415,40 +373,8 @@ const DashboardPage = () => {
                 {t.workDistribution}
               </CardTitle>
             </CardHeader>
-            <CardContent className="h-80">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={pieData}
-                    cx="50%"
-                    cy="45%"
-                    labelLine={false}
-                    label={({ name, value }) => `${name}: ${value}`}
-                    outerRadius={100}
-                    fill="#8884d8"
-                    dataKey="value"
-                  >
-                    {pieData.map((entry, index) => (
-                      <Cell 
-                        key={`cell-${index}`} 
-                        fill={COLORS[index % COLORS.length]} 
-                      />
-                    ))}
-                  </Pie>
-                  <Tooltip 
-                    contentStyle={{ 
-                      backgroundColor: '#ffffff', 
-                      border: '1px solid #e5e7eb',
-                      borderRadius: '6px',
-                      boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
-                    }}
-                  />
-                  <Legend 
-                    verticalAlign="bottom"
-                    height={36}
-                  />
-                </PieChart>
-              </ResponsiveContainer>
+            <CardContent>
+              <SimplePieChart data={pieData} />
             </CardContent>
           </Card>
         </div>
