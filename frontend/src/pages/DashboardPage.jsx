@@ -27,8 +27,6 @@ import SimplePieChart from "@/components/SimplePieChart";
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
-const COLORS = ['#10b981', '#14b8a6', '#06b6d4', '#0ea5e9'];
-
 const DashboardPage = () => {
   const location = useLocation();
   const navigate = useNavigate();
