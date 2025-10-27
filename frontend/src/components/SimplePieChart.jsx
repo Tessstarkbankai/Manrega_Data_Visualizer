@@ -4,8 +4,7 @@ import {
   Pie,
   Cell,
   Tooltip,
-  Legend,
-  ResponsiveContainer
+  Legend
 } from 'recharts';
 
 const COLORS = ['#10b981', '#14b8a6', '#06b6d4', '#0ea5e9'];
@@ -20,34 +19,32 @@ const SimplePieChart = ({ data }) => {
   }
 
   return (
-    <div className="w-full h-80">
-      <ResponsiveContainer width="100%" height="100%">
-        <PieChart>
-          <Pie
-            data={data}
-            cx="50%"
-            cy="45%"
-            labelLine={false}
-            label={({ name, value }) => `${name}: ${value}`}
-            outerRadius={90}
-            fill="#8884d8"
-            dataKey="value"
-          >
-            {data.map((entry, index) => (
-              <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-            ))}
-          </Pie>
-          <Tooltip
-            contentStyle={{
-              backgroundColor: '#fff',
-              border: '1px solid #e5e7eb',
-              borderRadius: '8px',
-              padding: '8px'
-            }}
-          />
-          <Legend verticalAlign="bottom" height={36} />
-        </PieChart>
-      </ResponsiveContainer>
+    <div className="w-full flex justify-center">
+      <PieChart width={500} height={300}>
+        <Pie
+          data={data}
+          cx="50%"
+          cy="45%"
+          labelLine={false}
+          label={({ name, value }) => `${name}: ${value}`}
+          outerRadius={90}
+          fill="#8884d8"
+          dataKey="value"
+        >
+          {data.map((entry, index) => (
+            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+          ))}
+        </Pie>
+        <Tooltip
+          contentStyle={{
+            backgroundColor: '#fff',
+            border: '1px solid #e5e7eb',
+            borderRadius: '8px',
+            padding: '8px'
+          }}
+        />
+        <Legend verticalAlign="bottom" height={36} />
+      </PieChart>
     </div>
   );
 };
