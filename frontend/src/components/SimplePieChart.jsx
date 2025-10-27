@@ -20,7 +20,7 @@ const SimplePieChart = ({ data }) => {
   }
 
   return (
-    <div className="w-full" style={{ height: 320 }}>
+    <div className="w-full h-80">
       <ResponsiveContainer width="100%" height="100%">
         <PieChart>
           <Pie
