@@ -362,7 +362,49 @@ const DashboardPage = () => {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <SimpleBarChart data={chartData} language={language} />
+              {chartData && chartData.length > 0 ? (
+                <div className="space-y-4">
+                  {chartData.map((item) => (
+                    <div key={item.year} className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span className="font-medium">{item.year}</span>
+                        <span className="text-gray-600">
+                          {item.personDays}L {language === 'hi' ? 'व्यक्ति-दिवस' : 'Person-Days'} | 
+                          ₹{item.expenditure} {language === 'hi' ? 'करोड़' : 'Cr'}
+                        </span>
+                      </div>
+                      <div className="flex gap-2">
+                        <div 
+                          className="h-8 bg-emerald-500 rounded flex items-center justify-center text-white text-xs font-medium"
+                          style={{ width: `${(item.personDays / Math.max(...chartData.map(d => d.personDays))) * 100}%`, minWidth: '60px' }}
+                        >
+                          {item.personDays.toFixed(1)}L
+                        </div>
+                        <div 
+                          className="h-8 bg-teal-500 rounded flex items-center justify-center text-white text-xs font-medium"
+                          style={{ width: `${(item.expenditure / Math.max(...chartData.map(d => d.expenditure))) * 100}%`, minWidth: '60px' }}
+                        >
+                          ₹{item.expenditure.toFixed(0)}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                  <div className="flex gap-4 pt-2 text-xs">
+                    <div className="flex items-center gap-2">
+                      <div className="w-4 h-4 bg-emerald-500 rounded"></div>
+                      <span>{language === 'hi' ? 'व्यक्ति-दिवस (L)' : 'Person-Days (L)'}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-4 h-4 bg-teal-500 rounded"></div>
+                      <span>{language === 'hi' ? 'व्यय (करोड़)' : 'Expenditure (Cr)'}</span>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex items-center justify-center h-64 text-gray-500">
+                  <p>{language === 'hi' ? 'डेटा उपलब्ध नहीं है' : 'No data available'}</p>
+                </div>
+              )}
             </CardContent>
           </Card>
 
@@ -374,7 +416,33 @@ const DashboardPage = () => {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <SimplePieChart data={pieData} />
+              <div className="flex flex-col items-center gap-6">
+                <div className="relative w-64 h-64">
+                  {pieData.map((item, idx) => {
+                    const total = pieData.reduce((sum, d) => sum + d.value, 0);
+                    const percentage = ((item.value / total) * 100).toFixed(1);
+                    return (
+                      <div
+                        key={idx}
+                        className={`absolute inset-0 flex items-center justify-center text-white font-bold text-2xl ${
+                          idx === 0 ? 'bg-emerald-500 rounded-l-full' : 'bg-teal-500 rounded-r-full left-1/2'
+                        }`}
+                        style={{ width: idx === 0 ? '50%' : '50%' }}
+                      >
+                        {item.value}
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="space-y-2 text-center">
+                  {pieData.map((item, idx) => (
+                    <div key={idx} className="flex items-center gap-3">
+                      <div className={`w-4 h-4 rounded ${idx === 0 ? 'bg-emerald-500' : 'bg-teal-500'}`}></div>
+                      <span className="text-sm">{item.name}: {item.value}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </CardContent>
           </Card>
         </div>
