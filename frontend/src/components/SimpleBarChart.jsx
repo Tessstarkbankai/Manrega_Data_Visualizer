@@ -6,8 +6,7 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
-  ResponsiveContainer
+  Legend
 } from 'recharts';
 
 const SimpleBarChart = ({ data, language }) => {
@@ -20,42 +19,42 @@ const SimpleBarChart = ({ data, language }) => {
   }
 
   return (
-    <div className="w-full h-80">
-      <ResponsiveContainer width="100%" height="100%">
-        <BarChart
-          data={data}
-          margin={{ top: 5, right: 20, left: -10, bottom: 5 }}
-        >
-          <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-          <XAxis
-            dataKey="year"
-            stroke="#6b7280"
-            style={{ fontSize: '12px' }}
-          />
-          <YAxis stroke="#6b7280" style={{ fontSize: '12px' }} />
-          <Tooltip
-            contentStyle={{
-              backgroundColor: '#fff',
-              border: '1px solid #e5e7eb',
-              borderRadius: '8px',
-              padding: '8px'
-            }}
-          />
-          <Legend />
-          <Bar
-            dataKey="personDays"
-            fill="#10b981"
-            name={language === 'hi' ? 'व्यक्ति-दिवस (L)' : 'Person-Days (L)'}
-            radius={[6, 6, 0, 0]}
-          />
-          <Bar
-            dataKey="expenditure"
-            fill="#14b8a6"
-            name={language === 'hi' ? 'व्यय (करोड़)' : 'Expenditure (Cr)'}
-            radius={[6, 6, 0, 0]}
-          />
-        </BarChart>
-      </ResponsiveContainer>
+    <div className="w-full">
+      <BarChart
+        width={600}
+        height={300}
+        data={data}
+        margin={{ top: 5, right: 20, left: -10, bottom: 5 }}
+      >
+        <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+        <XAxis
+          dataKey="year"
+          stroke="#6b7280"
+          style={{ fontSize: '12px' }}
+        />
+        <YAxis stroke="#6b7280" style={{ fontSize: '12px' }} />
+        <Tooltip
+          contentStyle={{
+            backgroundColor: '#fff',
+            border: '1px solid #e5e7eb',
+            borderRadius: '8px',
+            padding: '8px'
+          }}
+        />
+        <Legend />
+        <Bar
+          dataKey="personDays"
+          fill="#10b981"
+          name={language === 'hi' ? 'व्यक्ति-दिवस (L)' : 'Person-Days (L)'}
+          radius={[6, 6, 0, 0]}
+        />
+        <Bar
+          dataKey="expenditure"
+          fill="#14b8a6"
+          name={language === 'hi' ? 'व्यय (करोड़)' : 'Expenditure (Cr)'}
+          radius={[6, 6, 0, 0]}
+        />
+      </BarChart>
     </div>
   );
 };
